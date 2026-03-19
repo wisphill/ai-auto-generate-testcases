@@ -77,6 +77,10 @@ export class GherkinGenerator {
     // 3. Tạo tên file: KAN-1_20240520_143005.feature
     const fileName = `${ticketKey}_${timestamp}.feature`;
     const filePath = path.join(outputDir, fileName);
+    console.log(`????????`);
+    console.log(fileName);
+    console.log(outputDir);
+    console.log(filePath);
 
     // 4. Ghi file
     fs.writeFileSync(filePath, content, "utf8");

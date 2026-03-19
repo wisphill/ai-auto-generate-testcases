@@ -22,16 +22,16 @@ async function main() {
     const ticket = await jira.getIssue(issueId);
 
     console.log(`🤖 Generating Gherkin using Gemini...`);
-    const gherkin = await generator.generate(ticket);
+    const gherkin = await generator.generateAndSave(ticket, issueId);
 
     // Lưu ra file .feature
-    const fileName = `./tests/features/${issueId}.feature`;
-    if (!fs.existsSync("./tests/features")) {
-      fs.mkdirSync("./tests/features", { recursive: true });
-    }
+    // const fileName = `./tests/features/${issueId}.feature`;
+    // if (!fs.existsSync("./tests/features")) {
+    //   fs.mkdirSync("./tests/features", { recursive: true });
+    // }
 
-    fs.writeFileSync(fileName, gherkin);
-    console.log(`✅ Success! Gherkin saved to: ${fileName}`);
+    // fs.writeFileSync(fileName, gherkin);
+    // console.log(`✅ Success! Gherkin saved to: ${fileName}`);
     console.log("\n--- Preview ---\n", gherkin);
   } catch (error: any) {
     console.error("💥 Error:", error.message);
